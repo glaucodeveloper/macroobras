@@ -12,6 +12,8 @@ Proposed pilot behavior. Confirm actors, rules and exception handling in the [in
 | UC-06 — Issue a measurement report | Measurement reviewer | RF-07, RNF-01 | AT-06 |
 | UC-07 — Restore job records | IT operator | RNF-03 | AT-08 |
 
+See [file administration and automation](06-files-and-automation.md) for UC-08 through UC-11.
+
 ## UC-01 — Set up a job and import its budget
 
 **Trigger:** The office accepts a budget for a job. **Preconditions:** The administrator has permission and the file uses the agreed layout.

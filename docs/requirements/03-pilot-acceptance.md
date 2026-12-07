@@ -25,6 +25,10 @@ Create Job A with a budget of R$ 100,000 and Job B for the access test. Assign a
 | AT-07 · RF-04, RNF-01 | Interrupt the connection during a photo submission and reconnect. Follow the product’s visible recovery path. | Status is clear to the field user. Recovery follows D-03 and preserves one complete record or reports the failed attempt. |
 | AT-08 · RNF-03 | Restore the test job from backup in an isolated environment. | Job, official ledger and diary evidence reconcile within the limits agreed in D-06. |
 
+## File administration and automation
+
+Run AF-01 through AF-04 from [file administration and automation](06-files-and-automation.md) using the same evidence and result format.
+
 ## Record the outcome
 
 | Case | Revision, device and role | Expected and observed result | Evidence or issue | Result and owner |

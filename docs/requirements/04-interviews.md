@@ -24,6 +24,8 @@ Record each finding as **Reported**, **Observed in evidence** or **Proposed**. K
 
 ## Interview scripts
 
+Use INT-07 through INT-10 in [file administration and automation](06-files-and-automation.md) for document control, release, automated packages and recovery.
+
 ### INT-01 — Budgeting and project administration
 
 1. Open a recent budget and show which columns identify the job, item, unit, quantity and amount. Who assigns the item code?

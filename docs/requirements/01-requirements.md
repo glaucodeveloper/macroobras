@@ -2,6 +2,8 @@
 
 **Status:** Draft for validation. **Scope:** Internal operations from job setup through official measurement, with supporting office workflows for discovery.
 
+File administration is a baseline requirement. Its revision, access and record-linking rules support the automated utilities defined in [file administration and automation](06-files-and-automation.md).
+
 ## Outcomes and people
 
 Engineering and planning need a common baseline for quantities, costs and work sequencing. Field teams need to record completed services and evidence. An authorized reviewer needs to turn accepted field records into an official, traceable measurement. Management needs to reconcile the result against the job budget.
@@ -43,5 +45,5 @@ Link each job to its budget baseline and work items. Link each service to a sche
 - **Procurement and stores.** Follow a request from the job through approval, purchase order, receipt, discrepancies and stock movement. Confirm approval limits, warehouse ownership and finance handoff.
 - **Visits and tickets.** Identify who schedules visits, records a finding, owns corrective action and closes it with evidence.
 - **Finance and HR.** Confirm system of record, shared data, reporting needs and access to personnel records before planning integrations.
-- **Document control.** Confirm whether drawings, revisions, as-built packages and technical records belong in the pilot or stay in the existing document repository.
+- **Document control.** Confirm how drawings, revisions, as-built packages and technical records enter the file administration workflow, and which system owns each record.
 - **Deployment.** Confirm connectivity at job sites, shared persistence, backups and whether Archive, OKF and the local Llama service have an operational owner or a pilot use case.
