@@ -1,49 +1,47 @@
-# Requirements baseline
+# Requisitos de referência
 
-**Status:** Draft for validation. **Scope:** Internal operations from job setup through official measurement, with supporting office workflows for discovery.
+**Situação:** minuta para validação. **Escopo:** operações internas do cadastro da obra à medição oficial e os processos de apoio.
 
-File administration is a baseline requirement. Its revision, access and record-linking rules support the automated utilities defined in [file administration and automation](06-files-and-automation.md).
+A [gestão de arquivos](06-files-and-automation.md) é requisito de base. As regras de revisão, acesso e vínculo com registros sustentam os utilitários automatizados.
 
-## Outcomes and people
+## Objetivos e papéis
 
-Engineering and planning need a common baseline for quantities, costs and work sequencing. Field teams need to record completed services and evidence. An authorized reviewer needs to turn accepted field records into an official, traceable measurement. Management needs to reconcile the result against the job budget.
+Engenharia e planejamento precisam de uma base comum de quantidades, custos e sequência dos serviços. A equipe de campo registra execução e evidências. Um revisor autorizado oficializa a medição com rastreabilidade. A gestão concilia o resultado com o orçamento.
 
-Proposed participants are project administrator, planning engineer, field collaborator, measurement reviewer, procurement, stores, finance, HR and IT. Confirm who fills each role, who delegates and who owns the final decision.
+Confirme quem assume administração, planejamento, campo, revisão de medição, compras, almoxarifado, financeiro, RH e TI. Registre as delegações e a autoridade de aprovação.
 
-## What the project shows
+## Evidências do projeto
 
-- The [project README](../../README.md) describes desktop administration, a field measurement app and a local collaborator server. It describes job registration, spreadsheet import, access by job, routines, schedules and camera evidence.
-- The [route registry](../../frontend/src/pages/route-registry.js) includes purchases, inventory, visits, tickets, finance and HR. Treat route presence as evidence of a screen entry point.
-- The [v51 audit](../PENDENCIAS_REQUISITOS_V51.md) records unfinished work in calendar interactions, purchase orders, HR and server persistence. Recheck each gap in the deployment used by the office.
-- The [measurement implementation](../../frontend/src/core/work-metrics.js) uses the latest non-cancelled officialization for each item and weights the result by its budget. The [diary controller](../../frontend/src/core/app-controller.js) checks for diary closure before officialization.
+- O [README](../../README.md) descreve administração em desktop, aplicativo de campo e servidor local para colaboradores. Inclui cadastro de obra, importação, acesso por obra, rotinas, cronograma e evidência por câmera.
+- O [registro de rotas](../../frontend/src/pages/route-registry.js) contém telas de compras, estoque, visitas, chamados, financeiro e RH.
+- A [auditoria v51](../PENDENCIAS_REQUISITOS_V51.md) registra pendências em calendário, ordens de compra, RH e persistência no servidor. Reconfirme no ambiente do escritório.
+- O [cálculo de medição](../../frontend/src/core/work-metrics.js) usa a última oficialização não cancelada de cada item e pondera o resultado pelo orçamento. O [controlador do diário](../../frontend/src/core/app-controller.js) verifica o fechamento antes da oficialização.
 
-## Proposed pilot requirements
+## Requisitos propostos para o piloto
 
-All rows await office validation. The pilot priority applies to the end-to-end workflow below.
-
-| ID | Proposed requirement | Observable acceptance |
+| ID | Requisito | Aceitação observável |
 |---|---|---|
-| RF-01 | Administration creates a job and imports a budget or measurement spreadsheet with identified items, units, quantities and budget amounts. | Valid input produces a traceable item list and matching total. Invalid or duplicate input shows the affected rows and leaves the committed baseline consistent. |
-| RF-02 | An administrator grants and revokes access by job. Field and office actions follow the agreed role permissions. | A collaborator assigned only to Job A can use Job A. Job B remains inaccessible through navigation and a direct request. Revocation follows the agreed session rule. |
-| RF-03 | Planning schedules services by job and date and assigns field collaborators. Capture dependencies and release rules where the office uses them. | The assigned collaborator sees the service on the agreed day. A change follows the approved notification and conflict rules. |
-| RF-04 | Field personnel record a service in the daily site diary with its job, date, item, quantity or progress, and linked evidence. | The reviewer can identify the service, author, date and associated photo from the submitted record. |
-| RF-05 | An authorized reviewer closes the diary and officializes the cumulative measurement by item. Corrections follow an approved process. | Officialization is blocked for an open diary and for an unauthorized role. A successful action links the item to the closed diary and records the reviewer, date and value. |
-| RF-06 | The system displays the budget share, cumulative measured percentage, executed value and overall weighted progress. | An independent calculation matches the item, job and exported figures at the agreed precision. Retrying the same submission preserves a consistent result. |
-| RF-07 | The office issues the agreed measurement report with job, period, source records and issuing identity. | A reviewer can reconcile the report to the official item ledger and retrieve the agreed evidence. |
-| RNF-01 | Preserve official records across the agreed device and server lifecycle, with visibility of failed saves. | After restart and from a second authorized device, records match the approved source of truth. |
-| RNF-02 | Protect CPF, access records and site photos through approved permissions, storage, retention and disposal rules. | Access and export tests match the approved role matrix. The privacy owner confirms retention and deletion rules. |
-| RNF-03 | Recover the agreed operational dataset and attachments from backup. | A restore drill reconciles the job, diary, official measurement and evidence within recovery limits agreed by IT and engineering. |
+| RF-01 | Cadastrar a obra e importar planilha com itens identificáveis, unidades, quantidades e valores. | A lista é rastreável e o total confere. Linhas inválidas ou duplicadas são apontadas e a base já gravada permanece consistente. |
+| RF-02 | Conceder e revogar acesso por obra e papel. | A obra autorizada fica disponível. Acesso indevido é negado na navegação e em solicitação direta. A revogação segue a regra de sessão aprovada. |
+| RF-03 | Programar serviços por obra e data, com responsáveis, dependências e liberações aplicáveis. | O colaborador vê o serviço no dia previsto. Alterações seguem as regras aprovadas de conflito e notificação. |
+| RF-04 | Registrar serviço no diário com obra, data, item, quantidade ou progresso e evidência vinculada. | O revisor identifica serviço, autoria, data e foto correspondente. |
+| RF-05 | Fechar o diário e oficializar a medição acumulada por item com as permissões aprovadas. | Diário aberto e papel não autorizado geram bloqueio. A oficialização registra diário, item, revisor, data e valor. |
+| RF-06 | Exibir peso orçamentário, percentual acumulado, valor executado e avanço ponderado. | Cálculo independente confere com item, obra e exportação. Repetir a operação mantém o resultado consistente. |
+| RF-07 | Emitir relatório com obra, período, origem dos dados e responsável pela emissão. | O revisor concilia o relatório com a medição oficial e recupera as evidências previstas. |
+| RNF-01 | Preservar dados oficiais nos dispositivos e no servidor e sinalizar falhas de gravação. | Após reinício e em segundo dispositivo autorizado, os dados coincidem com a fonte oficial. |
+| RNF-02 | Proteger CPF, registros de acesso e fotos por regras de acesso, retenção e descarte. | Permissões e exportações seguem a matriz aprovada. O responsável pelos dados valida as regras de retenção e descarte. |
+| RNF-03 | Recuperar dados operacionais e anexos de cópia de segurança. | O teste de restauração concilia obra, diário, medição e evidências nos limites aprovados. |
 
-## Measurement and data decisions
+## Medição e vínculos
 
-Budget share = item budget ÷ job budget × 100. Executed value = item budget × official cumulative percentage ÷ 100. Overall progress = sum of executed values ÷ job budget × 100. Confirm rounding, denominator after amendments, zero-budget treatment, unit conversion, and who may correct a prior period. The [pilot script](03-pilot-acceptance.md) applies these rules to a synthetic job.
+Peso orçamentário = orçamento do item ÷ orçamento da obra × 100. Valor executado = orçamento do item × percentual acumulado oficial ÷ 100. Avanço da obra = soma dos valores executados ÷ orçamento da obra × 100. Confirme arredondamento, aditivos, orçamento zero, conversão de unidades e correções de períodos encerrados. Veja o [exemplo do piloto](03-pilot-acceptance.md).
 
-Link each job to its budget baseline and work items. Link each service to a scheduled activity and each diary entry to its author and evidence. Link officializations to the item, diary and reporting period. Confirm which identifiers survive export, reimport and amendment.
+Vincule obra, orçamento e itens. Relacione o serviço à programação e o diário à autoria e às evidências. Relacione a oficialização ao item, diário e período. Confirme quais identificadores permanecem estáveis na exportação, reimportação e revisão.
 
-## Workflows to scope with the office
+## Processos de apoio
 
-- **Procurement and stores.** Follow a request from the job through approval, purchase order, receipt, discrepancies and stock movement. Confirm approval limits, warehouse ownership and finance handoff.
-- **Visits and tickets.** Identify who schedules visits, records a finding, owns corrective action and closes it with evidence.
-- **Finance and HR.** Confirm system of record, shared data, reporting needs and access to personnel records before planning integrations.
-- **Document control.** Confirm how drawings, revisions, as-built packages and technical records enter the file administration workflow, and which system owns each record.
-- **Deployment.** Confirm connectivity at job sites, shared persistence, backups and whether Archive, OKF and the local Llama service have an operational owner or a pilot use case.
+- **Compras e estoque.** Percorra solicitação, aprovação, ordem, recebimento, divergência, movimentação e repasse ao financeiro.
+- **Visitas e chamados.** Identifique responsáveis por agenda, constatação, ação corretiva e encerramento com evidência.
+- **Financeiro e RH.** Confirme os sistemas de origem, dados compartilhados e acesso às informações de pessoal.
+- **Controle documental.** Confirme o fluxo de desenhos, revisões, documentação conforme construído e registros técnicos. Identifique o sistema responsável por cada registro.
+- **Implantação.** Confirme conectividade, persistência compartilhada, cópias de segurança e responsáveis por Archive, OKF e Llama local.

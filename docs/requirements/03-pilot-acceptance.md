@@ -1,38 +1,32 @@
-# Pilot acceptance script
+# Roteiro de aceitação do piloto
 
-**Status:** Proposed scenarios. Results pending. Run the scenarios in the office’s intended desktop and field deployments with the approved access matrix. Record application revision, device, role, timestamp, evidence reference and observed result for each run.
+**Situação:** testes propostos, execução pendente. Use os ambientes previstos para desktop e campo e a matriz de acesso aprovada. Registre revisão, dispositivo, papel, data, evidência e resultado observado.
 
-## Synthetic fixture
+## Dados fictícios
 
-Create Job A with a budget of R$ 100,000 and Job B for the access test. Assign a field collaborator to Job A only. Create distinct administrator and measurement reviewer accounts under the approved role model. Use test identities and test photos.
+Crie a Obra A com orçamento de R$ 100.000 e a Obra B para verificar acesso. Vincule um colaborador de campo apenas à Obra A. Use contas distintas para administração e revisão de medição, dados fictícios e fotos de teste.
 
-| Job A item | Budget | Official cumulative progress | Expected executed value |
+| Item da Obra A | Orçamento | Avanço acumulado oficial | Valor executado esperado |
 |---|---:|---:|---:|
-| Foundation | R$ 60,000 | 50.00% | R$ 30,000 |
-| Structure | R$ 40,000 | 25.00% | R$ 10,000 |
-| Job total | R$ 100,000 | 40.00% weighted | R$ 40,000 |
+| Fundação | R$ 60.000 | 50,00% | R$ 30.000 |
+| Estrutura | R$ 40.000 | 25,00% | R$ 10.000 |
+| Total | R$ 100.000 | 40,00% ponderado | R$ 40.000 |
 
-## Execute the operational workflow
-
-| Case and trace | Action | Expected observation |
+| Caso e vínculo | Ação | Observação esperada |
 |---|---|---|
-| AT-01 · RF-01 | Create Job A on desktop. Import the fixture and open the items view. Repeat in a test job with a duplicate code and invalid amount. | Job A shows two items and the expected total. Error details identify invalid rows and the invalid run leaves the committed data intact. |
-| AT-02 · RF-02, RNF-02 | Sign in as the field user. Open Job A. Try Job B through navigation and a direct link or request. Revoke access and repeat under the agreed session rule. | Allowed actions are usable before revocation. Restricted data and actions are denied. Revocation takes effect as agreed. |
-| AT-03 · RF-03, RF-04 | Assign both services for a test day on desktop. In the field app, open the day and submit a diary with progress and a test photo per service. | The reviewer sees both submissions on the correct day with identifying details and each photo on the corresponding service. |
-| AT-04 · RF-05, RF-06 | Try officialization with the diary open and from an unauthorized account. As reviewer, close the diary and officialize both items. Retry the same action with the original values. | Invalid actions leave the official ledger unchanged. Successful actions match the fixture and preserve provenance. The retry creates no duplicate official effect. |
-| AT-05 · RF-05, RF-06 | Follow the approved correction process to revise Foundation to 60%. Compare ledger history and current report. | History retains the initial measurement and correction reason. Current executed value is R$ 46,000 and current job progress is 46.00%. |
-| AT-06 · RF-07, RNF-01 | Issue the period report. Restart the desktop and reopen the job from a second authorized device. | Export reconciles with the ledger. Both sessions show the same official values, diary and evidence under the agreed persistence model. |
-| AT-07 · RF-04, RNF-01 | Interrupt the connection during a photo submission and reconnect. Follow the product’s visible recovery path. | Status is clear to the field user. Recovery follows D-03 and preserves one complete record or reports the failed attempt. |
-| AT-08 · RNF-03 | Restore the test job from backup in an isolated environment. | Job, official ledger and diary evidence reconcile within the limits agreed in D-06. |
+| AT-01 · RF-01 | Cadastre e importe a Obra A. Em outra obra de teste, tente importar código duplicado e valor inválido. | A Obra A tem dois itens e o total esperado. Os erros identificam as linhas e preservam os dados gravados. |
+| AT-02 · RF-02, RNF-02 | Abra a Obra A como colaborador. Tente abrir a Obra B pela navegação e por acesso direto. Revogue a permissão e repita. | Acesso legítimo funciona antes da revogação. Acesso restrito é negado. A sessão segue a regra aprovada. |
+| AT-03 · RF-03, RF-04 | Planeje os dois serviços no desktop. No aplicativo de campo, abra o dia e envie progresso e uma foto por serviço. | O revisor vê as duas entradas no dia correto e identifica cada serviço e sua foto. |
+| AT-04 · RF-05, RF-06 | Tente oficializar com diário aberto e também com papel sem permissão. Como revisor, feche e oficialize os itens. Repita a operação. | Tentativas indevidas preservam a medição. O resultado válido confere com os dados fictícios, mantém a origem e não tem efeito duplicado. |
+| AT-05 · RF-05, RF-06 | Corrija a Fundação para 60% pelo procedimento aprovado. Compare histórico e relatório. | O histórico registra valor anterior e justificativa. O novo valor executado é R$ 46.000 e o avanço é 46,00%. |
+| AT-06 · RF-07, RNF-01 | Emita o relatório, reinicie o desktop e abra a obra em outro dispositivo autorizado. | O relatório concilia com a medição. Valores, diário e evidências permanecem disponíveis. |
+| AT-07 · RF-04, RNF-01 | Interrompa a conexão durante o envio de foto, reconecte e siga a recuperação exibida. | O colaborador vê a situação. A recuperação segue D-03 e preserva um registro completo ou informa a falha. |
+| AT-08 · RNF-03 | Restaure a obra em ambiente isolado. | Obra, medições e evidências conciliam dentro dos limites de D-06. |
 
-## File administration and automation
+Execute também AF-01 a AF-04 em [gestão de arquivos e automação](06-files-and-automation.md).
 
-Run AF-01 through AF-04 from [file administration and automation](06-files-and-automation.md) using the same evidence and result format.
-
-## Record the outcome
-
-| Case | Revision, device and role | Expected and observed result | Evidence or issue | Result and owner |
+| Caso | Revisão, dispositivo e papel | Esperado e observado | Evidência ou chamado | Resultado e responsável |
 |---|---|---|---|---|
 | | | | | |
 
-Use **Passed**, **Failed** or **Blocked**. Record the cause and retry date for any blocked case. The sponsor and engineering reviewer approve the pilot after required scenarios pass and open exceptions have a documented disposition. Store completed reports and attachments in the restricted office workspace.
+Use **Aprovado**, **Reprovado** ou **Bloqueado**. Registre motivo e previsão de nova execução para bloqueios. O patrocinador e o revisor de engenharia aprovam o piloto após os testes obrigatórios e a definição do tratamento das exceções. Guarde evidências no ambiente restrito do escritório.

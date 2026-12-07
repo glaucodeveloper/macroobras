@@ -1,94 +1,94 @@
-# File administration and automated utilities
+# Gestão de arquivos e utilitários automatizados
 
-File administration is a baseline requirement for MacroObras. Automated utilities operate on registered files and their revisions. The office interviews establish operating rules and automation priorities. The repository describes an installation archive and local transfer setup. Use that as a discovery starting point for the office workflows below. [MacroObras README](../../README.md)
+A gestão de arquivos é requisito de base do MacroObras. Os utilitários usam arquivos cadastrados e revisões identificadas. As entrevistas definem regras de operação e prioridades. O [README do MacroObras](../../README.md) registra o arquivo da instalação e a transferência local como ponto de partida do levantamento.
 
-## Requirements baseline
+## Requisitos de referência
 
-| ID | Requirement | Observable result |
+| ID | Requisito | Resultado observável |
 |---|---|---|
-| ARQ-01 | Register, classify, find and retrieve files by job, discipline, document type, status and identifier. Record the source name, responsible person and timestamps. | Staff find the intended drawing, spreadsheet, report or photo by its metadata and open the correct file. |
-| ARQ-02 | Keep revision history and release an explicitly selected revision. Link each file to relevant job records, such as a diary, measurement, purchase or technical submission. | The current released revision is clear. Historical files remain retrievable by authorized users, and existing links resolve to their original revisions. |
-| ARQ-03 | Enforce authorized actions by job and role for reading, writing, approving, exporting and archiving. Record who performed each controlled action and when. | A user can work within their assignment. Unauthorized access is denied through search, direct access, export and automation. |
-| ARQ-04 | Preserve originals and file-to-record links during backup, restore and archival. Apply approved retention and recovery rules. | An authorized operator restores a sample job with the files, revisions, metadata and links reconciled. |
-| AUT-01 | Validate incoming files and suggest classification and standard naming using approved rules. | The operator sees proposed metadata, destination and conflicts before committing changes. Missing or ambiguous inputs enter a review queue. |
-| AUT-02 | Generate a document register and a package of selected released revisions with a manifest. | The package contains precisely the authorized file versions listed in the manifest. The job exposes completion, exceptions and the result location. |
-| AUT-03 | Produce a measurement evidence package from the selected job and period, linking the official report to its diary evidence and revisions. | The reviewer reconciles the manifest with the official ledger and can identify missing evidence before issue. |
-| AUT-04 | Track automation runs, input versions, output, status and errors. Recover after interruption and prevent duplicate effects on retry. | A partial run is visible. Retrying produces one accepted result with consistent references and leaves the originals recoverable. |
+| ARQ-01 | Cadastrar, classificar, pesquisar e recuperar arquivos por obra, disciplina, tipo, situação e identificador. Registrar nome de origem, responsável e datas. | A equipe encontra o desenho, planilha, relatório ou foto pelos metadados e abre o arquivo correto. |
+| ARQ-02 | Preservar histórico e liberar uma revisão escolhida. Vincular arquivos a diário, medição, compra ou entrega técnica. | A revisão vigente fica clara. Versões anteriores são recuperáveis e vínculos históricos abrem a revisão original. |
+| ARQ-03 | Controlar leitura, alteração, aprovação, exportação e arquivamento por obra e papel. Registrar autoria e data das ações controladas. | O usuário atua no escopo autorizado. Busca, acesso direto, exportação e automação aplicam as permissões. |
+| ARQ-04 | Preservar originais e vínculos em cópias, restauração e arquivamento. Aplicar retenção e recuperação aprovadas. | O operador restaura uma obra de teste e concilia arquivos, revisões, metadados e vínculos. |
+| AUT-01 | Validar arquivos recebidos e sugerir classificação e nomes conforme regras aprovadas. | O operador confere metadados, destino e conflitos antes de confirmar. Informações ausentes ou ambíguas ficam em revisão. |
+| AUT-02 | Gerar lista de documentos e pacote das revisões liberadas escolhidas, com relação dos arquivos incluídos. | O pacote contém as versões autorizadas da relação. A execução informa conclusão, exceções e local do resultado. |
+| AUT-03 | Montar pacote de evidências por obra e período, ligando o relatório oficial às evidências de diário e suas revisões. | O revisor concilia a relação com os registros oficiais e detecta ausências antes de emitir. |
+| AUT-04 | Rastrear entradas, versões, saídas, situação e erros das execuções. Recuperar interrupções e evitar efeitos duplicados em novas tentativas. | Execuções parciais ficam visíveis. A repetição produz um único resultado aceito e mantém referências e originais recuperáveis. |
 
-Candidate utilities for the first pilot are intake review, document package generation and measurement evidence packaging. Confirm their order during interviews. Every proposed utility has a manual start for initial validation. Confirm any scheduled or event-driven runs, approval rules and escalation owners during discovery.
+As propostas para o primeiro piloto são triagem de arquivos recebidos, geração de pacotes documentais e montagem de evidências para medição. Confirme a ordem nas entrevistas. A validação inicial usa início manual. Agendamentos, gatilhos, aprovações e responsáveis por falhas ficam sujeitos às decisões do escritório.
 
-## Individual interviews
+## Entrevistas individuais
 
-| ID and participant | Walkthrough and questions | Decision to capture | Trace |
+| ID e participante | Roteiro | Decisão | Vínculo |
 |---|---|---|---|
-| INT-07 — Document control or administration | Open a recent job folder. Show how drawings, budgets, contracts and photos arrive, get named, get found and move to archive. Walk through a duplicate name and a missing classification. | Source of truth, mandatory metadata, naming, duplicate handling and historical migration. | UC-08, UC-09 |
-| INT-08 — Engineering approver and field recipient | Follow a drawing from review to release. Show who received it, how they knew it was current and what happened when an older revision was referenced in the field. | Revision states, approval authority, links to specific revisions and release notifications. | UC-08 |
-| INT-09 — Measurement and administrative staff | Show one package assembled by hand. Identify every file, where it came from, how the correct version is chosen, and what blocks issue. | First utility, inputs and outputs, manifest fields, missing evidence rules and review before issue. | UC-10 |
-| INT-10 — IT and records owner | Walk through staff departure, interrupted jobs and file recovery. Show which users can download, archive or restore controlled records. | Scope of automation permissions, retention, restore targets, run ownership and escalation. | UC-08 through UC-11 |
+| INT-07 — Controle documental ou administração | Abra uma pasta de obra. Mostre recebimento, nomenclatura, localização e arquivamento de desenhos, orçamentos, contratos e fotos. Inclua nome duplicado e classificação desconhecida. | Fonte oficial, campos obrigatórios, nomenclatura, duplicidades e migração do histórico. | UC-08, UC-09 |
+| INT-08 — Engenharia e destinatário de campo | Siga a revisão de um desenho até sua liberação. Quem recebe, como confere a vigência e o que ocorre quando o campo usa revisão anterior? | Estados da revisão, autoridade, vínculos por versão e notificações. | UC-08 |
+| INT-09 — Medição e administração | Abra um pacote montado à mão. De onde vêm os arquivos, como a versão é escolhida e o que impede a emissão? | Primeiro utilitário, entradas, saídas, campos da relação, evidência ausente e revisão antes da emissão. | UC-10 |
+| INT-10 — TI e gestão de registros | Mostre desligamento de colaborador, execução interrompida e recuperação de arquivos. Quem pode baixar, arquivar e restaurar? | Escopo das permissões, retenção, metas de restauração, responsáveis por execuções e falhas. | UC-08 a UC-11 |
 
-Use the [individual interview form](04-interviews.md) for answers and evidence. Record utility volume, current handling time and error frequency so the office can prioritize against observed work.
+Use a [ficha de entrevista](04-interviews.md) para registrar respostas e evidências. Anote volume, tempo atual e frequência de erro para priorizar utilitários.
 
-## Formal use cases
+## Casos de uso
 
-### UC-08 — Register and release a file revision
+### UC-08 — Cadastrar e liberar revisão de arquivo
 
-**Actor:** Document controller, with an engineering approver. **Trigger:** A new file or revision arrives. **Preconditions:** The job exists and the controller can register files.
+**Ator:** responsável pelo controle documental, com aprovação de engenharia. **Gatilho:** chegada de arquivo ou revisão. **Pré-condições:** obra existente e permissão de cadastro.
 
-1. Register the file against its job and category. Enter the document identifier and revision.
-2. Link the version to the relevant record. Submit it for review.
-3. The authorized approver releases the reviewed version. The system records the action and identifies the current released revision.
-4. Field staff open the released copy from the job or linked record.
+1. Cadastre o arquivo na obra e informe categoria, identificador e revisão.
+2. Vincule a versão ao registro correspondente e envie para revisão.
+3. O aprovador libera a revisão. O sistema registra a ação e indica a versão vigente.
+4. A equipe de campo abre a cópia liberada pela obra ou registro vinculado.
 
-**Exceptions:** Hold conflicting revisions for review. Deny release or retrieval outside the role and job scope.
+**Exceções:** encaminhar revisões conflitantes para análise e bloquear acesso ou liberação sem permissão.
 
-**Success:** The intended revision is discoverable. Prior versions and historical links are intact. **Trace:** ARQ-01 through ARQ-03.
+**Sucesso:** a revisão correta é localizável e versões anteriores e vínculos históricos são preservados. **Vínculos:** ARQ-01 a ARQ-03.
 
-### UC-09 — Review automated intake
+### UC-09 — Conferir a triagem automatizada
 
-**Actor:** Document controller. **Trigger:** The controller starts a utility for an authorized batch. **Preconditions:** Candidate files and enabled rules are available.
+**Ator:** responsável pelo controle documental. **Gatilho:** início da triagem de um lote autorizado. **Pré-condições:** arquivos candidatos e regras ativas.
 
-1. The utility inspects candidates and proposes document types, metadata, names and destinations.
-2. The controller reviews the preview, resolves ambiguity and approves eligible files.
-3. The system commits the accepted records and reports what was processed or held for review.
+1. O utilitário analisa o lote e sugere tipos, metadados, nomes e destinos.
+2. O responsável confere a prévia, resolve ambiguidades e aprova os arquivos elegíveis.
+3. O sistema grava os aceitos e apresenta o resultado de cada arquivo.
 
-**Exceptions:** Keep invalid or ambiguous candidates available for correction. Show run status after interruption and prevent duplicate records on retry.
+**Exceções:** manter arquivos inválidos ou ambíguos disponíveis para correção. Mostrar interrupções e evitar duplicidades ao repetir.
 
-**Success:** Approved candidates appear under the correct job and the run log explains every outcome. **Trace:** ARQ-01, ARQ-03, AUT-01, AUT-04.
+**Sucesso:** os arquivos aprovados aparecem na obra certa e a execução explica cada resultado. **Vínculos:** ARQ-01, ARQ-03, AUT-01, AUT-04.
 
-### UC-10 — Generate a controlled package
+### UC-10 — Gerar pacote documental controlado
 
-**Actor:** Document controller or measurement reviewer. **Trigger:** An approved delivery or reporting period requires a package. **Preconditions:** The actor can export the selected records and the release rules are defined.
+**Ator:** controle documental ou revisão de medição. **Gatilho:** entrega aprovada ou fechamento de período. **Pré-condições:** autorização para exportar e regras de liberação definidas.
 
-1. Select a job and package purpose. For measurement, select the reporting period.
-2. Preview the manifest with file identifiers, revisions and record links. For measurement, reconcile it against the official ledger and diary evidence.
-3. Resolve missing or unauthorized inputs before issue. Approve generation.
-4. Retrieve the package and manifest from the completed run.
+1. Selecione a obra e a finalidade. Para medição, indique o período.
+2. Confira a relação de documentos, revisões e vínculos. Para medição, concilie com os registros oficiais e as evidências do diário.
+3. Resolva ausências ou restrições antes de aprovar a geração.
+4. Recupere o pacote e a relação de arquivos da execução concluída.
 
-**Exceptions:** Surface missing files, access failures or ambiguous revisions. Preserve the selected revision set if a newer version is released during generation.
+**Exceções:** indicar arquivo ausente, acesso indevido ou revisão ambígua. Preservar as revisões selecionadas se outra versão for liberada durante a geração.
 
-**Success:** The package contains exactly the approved revisions and can be traced to its inputs. **Trace:** ARQ-02, ARQ-03, AUT-02 through AUT-04.
+**Sucesso:** o pacote reúne exatamente as revisões aprovadas e mantém referência às entradas. **Vínculos:** ARQ-02, ARQ-03, AUT-02 a AUT-04.
 
-### UC-11 — Restore controlled files
+### UC-11 — Restaurar arquivos controlados
 
-**Actor:** IT operator. **Trigger:** Recovery drill or file loss. **Preconditions:** An approved backup and isolated recovery location are available.
+**Ator:** operador de TI. **Gatilho:** simulação ou perda de arquivos. **Pré-condições:** cópia aprovada e destino isolado.
 
-1. Restore the job’s file records, revisions and metadata.
-2. Check historical links and access with the records owner.
-3. Record the restore time, restore point and reconciliation results.
+1. Restaure arquivos, revisões e metadados.
+2. Confira acessos e vínculos históricos com o responsável pelos registros.
+3. Registre duração, ponto de restauração e resultados da conciliação.
 
-**Exceptions:** Keep incomplete recovery isolated and report the discrepancy.
+**Exceções:** manter a recuperação incompleta isolada e informar divergências.
 
-**Success:** Restored records, files and revision links reconcile within agreed recovery limits. **Trace:** ARQ-04.
+**Sucesso:** arquivos, registros e vínculos conciliam nos limites aprovados. **Vínculo:** ARQ-04.
 
-## Pilot acceptance
+## Aceitação do piloto
 
-Use synthetic files from two jobs. Give the pilot user access to only one job. For that job, include a drawing with two revisions and an official measurement with two diary attachments.
+Use arquivos fictícios de duas obras. Autorize o usuário de teste em apenas uma. Nessa obra, prepare um desenho com duas revisões e uma medição oficial com dois anexos de diário.
 
-| Test | Exercise the actual workflow | Required observation |
+| Teste | Ação no fluxo real | Observação exigida |
 |---|---|---|
-| AF-01 · UC-08 | Register and release the later drawing revision. Search by job and discipline. Open the earlier revision from a historical record. Attempt access from an unauthorized account. | Search exposes the current released copy to the right user. The historical link opens the earlier copy. Unauthorized access is denied. |
-| AF-02 · UC-09 | Run intake on a valid file, a duplicate and an ambiguous file. Interrupt the run and retry. | Valid input is registered once. Conflicts are visible for review. The originals and audit history remain available. |
-| AF-03 · UC-10 | Generate a document package and a period evidence package. Remove one required attachment in the test fixture and rerun. | Both completed manifests match their approved revision sets. The incomplete package exposes the missing attachment before issue. |
-| AF-04 · UC-11 | Restore the pilot job from backup into an isolated location and open current and historical links. | Files, versions and links reconcile and satisfy the agreed restore targets. |
+| AF-01 · UC-08 | Libere a revisão mais recente. Pesquise por obra e disciplina. Abra a anterior por um registro histórico. Tente acessar sem permissão. | A pesquisa mostra a revisão vigente. O vínculo histórico abre a anterior. Acesso indevido é bloqueado. |
+| AF-02 · UC-09 | Envie um arquivo válido, um duplicado e um ambíguo. Interrompa a execução e repita. | O válido entra uma vez. Conflitos aparecem para revisão e originais e histórico permanecem disponíveis. |
+| AF-03 · UC-10 | Gere um pacote documental e outro de evidências de um período. Retire um anexo obrigatório dos dados de teste e repita. | As relações conferem com as revisões aprovadas. O pacote incompleto indica a ausência antes da emissão. |
+| AF-04 · UC-11 | Restaure a obra de teste em ambiente isolado e abra vínculos atuais e históricos. | Arquivos, versões e referências conciliam nos limites de recuperação. |
 
-Record the assumed baseline as agreed scope. Record the selected utilities, rules, approvals and recovery targets as open decisions until confirmed by their owners. Pilot results remain pending.
+A gestão de arquivos integra o escopo de base. A escolha dos utilitários, as regras de aprovação e as metas de recuperação aguardam confirmação dos responsáveis. A execução do piloto está pendente.

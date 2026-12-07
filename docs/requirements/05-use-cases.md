@@ -1,103 +1,103 @@
-# MacroObras use cases
+# Casos de uso do MacroObras
 
-Proposed pilot behavior. Confirm actors, rules and exception handling in the [individual interviews](04-interviews.md). Use the [pilot script](03-pilot-acceptance.md) to record observed results.
+Fluxos propostos para o piloto. Valide papéis, regras e exceções nas [entrevistas individuais](04-interviews.md). Registre resultados no [roteiro de aceitação](03-pilot-acceptance.md).
 
-| Use case | Primary actor | Requirements | Pilot cases |
+| Caso de uso | Ator principal | Requisitos | Testes |
 |---|---|---|---|
-| UC-01 — Set up a job and import its budget | Project administrator | RF-01 | AT-01 |
-| UC-02 — Manage and verify job access | Project administrator | RF-02, RNF-02 | AT-02 |
-| UC-03 — Assign a planned service | Planning engineer | RF-03 | AT-03 |
-| UC-04 — Submit a site diary with evidence | Field collaborator | RF-04, RNF-01 | AT-03, AT-07 |
-| UC-05 — Officialize a measurement | Measurement reviewer | RF-05, RF-06 | AT-04, AT-05 |
-| UC-06 — Issue a measurement report | Measurement reviewer | RF-07, RNF-01 | AT-06 |
-| UC-07 — Restore job records | IT operator | RNF-03 | AT-08 |
+| UC-01 — Cadastrar obra e importar orçamento | Administrador de obras | RF-01 | AT-01 |
+| UC-02 — Administrar e verificar acesso por obra | Administrador de obras | RF-02, RNF-02 | AT-02 |
+| UC-03 — Programar e atribuir um serviço | Engenharia de planejamento | RF-03 | AT-03 |
+| UC-04 — Enviar diário de obra com evidências | Colaborador de campo | RF-04, RNF-01 | AT-03, AT-07 |
+| UC-05 — Oficializar a medição | Revisor de medição | RF-05, RF-06 | AT-04, AT-05 |
+| UC-06 — Emitir relatório de medição | Revisor de medição | RF-07, RNF-01 | AT-06 |
+| UC-07 — Restaurar registros da obra | Operador de TI | RNF-03 | AT-08 |
 
-See [file administration and automation](06-files-and-automation.md) for UC-08 through UC-11.
+Veja UC-08 a UC-11 em [gestão de arquivos e automação](06-files-and-automation.md).
 
-## UC-01 — Set up a job and import its budget
+## UC-01 — Cadastrar obra e importar orçamento
 
-**Trigger:** The office accepts a budget for a job. **Preconditions:** The administrator has permission and the file uses the agreed layout.
+**Gatilho:** orçamento aceito. **Pré-condições:** administrador autorizado e planilha no formato acordado.
 
-1. The administrator creates or opens the job and selects the spreadsheet.
-2. The system validates identifiers, units, quantities, amounts and total.
-3. The administrator reviews the item list and total, then confirms import.
-4. The system saves the baseline and displays the imported items.
+1. O administrador cria ou abre a obra e seleciona a planilha.
+2. O sistema valida códigos, unidades, quantidades, valores e total.
+3. O administrador confere itens e total e confirma a importação.
+4. O sistema grava a base e exibe os itens.
 
-**Exceptions:** Show invalid rows and retain the committed baseline. Route changes to an existing baseline through the amendment rule in D-01.
+**Exceções:** indicar linhas inválidas e preservar a base gravada. Encaminhar revisões segundo D-01.
 
-**Success:** The job total reconciles with the accepted source and the items are available for planning.
+**Sucesso:** o total concilia com a origem e os itens ficam disponíveis ao planejamento.
 
-## UC-02 — Manage and verify job access
+## UC-02 — Administrar e verificar acesso por obra
 
-**Trigger:** A collaborator joins, changes or leaves a job. **Preconditions:** The administrator can manage job assignments, and the collaborator has a testable identity.
+**Gatilho:** entrada, mudança ou saída de colaborador. **Pré-condições:** administrador autorizado e identidade disponível para teste.
 
-1. The administrator selects the collaborator, job and permitted role.
-2. The system saves the assignment and applies it to job data and actions.
-3. The collaborator signs in and opens the assigned job.
-4. The administrator revokes the assignment when it ends.
+1. O administrador seleciona colaborador, obra e papel.
+2. O sistema grava a atribuição e aplica as permissões a dados e ações.
+3. O colaborador entra e abre a obra atribuída.
+4. O administrador revoga o acesso ao fim da atribuição.
 
-**Exceptions:** Deny restricted jobs and actions through navigation and direct requests. Apply the approved rule for sessions active during revocation.
+**Exceções:** bloquear ações e obras restritas pela navegação e por acesso direto. Aplicar a regra de sessão ativa.
 
-**Success:** Allowed work is accessible and revoked access expires as agreed in D-02.
+**Sucesso:** o trabalho autorizado fica acessível e a revogação segue D-02.
 
-## UC-03 — Assign a planned service
+## UC-03 — Programar e atribuir um serviço
 
-**Trigger:** A service is ready to enter the schedule. **Preconditions:** The work item exists and the collaborator is eligible for the job.
+**Gatilho:** serviço pronto para programação. **Pré-condições:** item existente e colaborador elegível para a obra.
 
-1. The planner selects the job and item, defines the service and schedules a date.
-2. The planner assigns the collaborator and saves the plan.
-3. The field app displays the assignment on the scheduled day.
+1. O planejador seleciona obra e item, define o serviço e marca a data.
+2. O planejador atribui o colaborador e salva.
+3. O aplicativo de campo exibe a atribuição no dia programado.
 
-**Exceptions:** Apply the agreed rules for a blocked dependency, scheduling conflict or reassignment. Confirm who receives schedule changes in INT-02.
+**Exceções:** aplicar as regras de dependência bloqueada, conflito ou reatribuição. Confirmar destinatários das alterações na INT-02.
 
-**Success:** The planner and collaborator see the same assignment and scheduled date.
+**Sucesso:** os dois papéis veem o mesmo serviço e a mesma data.
 
-## UC-04 — Submit a site diary with evidence
+## UC-04 — Enviar diário de obra com evidências
 
-**Trigger:** A collaborator records work performed. **Preconditions:** The collaborator has job access and opens the applicable day and service.
+**Gatilho:** registro de serviço executado. **Pré-condições:** acesso à obra e dia e serviço identificados.
 
-1. The collaborator records the quantity or progress, observations and required evidence.
-2. The collaborator checks which service the photo belongs to, then submits the entry.
-3. The app reports the submission state and the office reviewer opens the entry and evidence.
+1. O colaborador registra quantidade ou progresso, observações e evidências.
+2. Confere o vínculo da foto com o serviço e envia.
+3. O aplicativo exibe a situação do envio e o revisor abre o registro com a evidência.
 
-**Exceptions:** Show upload failure or interruption and follow the agreed recovery path. A retry must produce one complete record or show the failed attempt. Send a rejected entry through the correction path agreed in D-03.
+**Exceções:** exibir falha ou interrupção. No reenvio, manter um único registro completo ou indicar a falha. Encaminhar rejeições conforme D-03.
 
-**Success:** The office can identify the job, service, date, author, reported value and associated evidence.
+**Sucesso:** o escritório identifica obra, serviço, data, autoria, valor declarado e evidência.
 
-## UC-05 — Officialize a measurement
+## UC-05 — Oficializar a medição
 
-**Trigger:** The office reviews a submitted diary for official measurement. **Preconditions:** The entry and item exist and the reviewer has permission.
+**Gatilho:** revisão do diário para medição oficial. **Pré-condições:** registro e item existentes e revisor autorizado.
 
-1. The reviewer checks the service evidence and closes the diary through the approved workflow.
-2. The reviewer enters or confirms the cumulative percentage and officializes it.
-3. The system records the diary, item, percentage, actor and date, then recalculates the weighted job progress.
-4. The reviewer reconciles the result against the budget and item ledger.
+1. O revisor confere a evidência e fecha o diário pelo fluxo aprovado.
+2. Confirma o percentual acumulado e oficializa.
+3. O sistema registra diário, item, percentual, ator e data e recalcula o avanço ponderado.
+4. O revisor concilia o resultado com orçamento e registros por item.
 
-**Exceptions:** Block an open diary or unauthorized action. A retry preserves one official effect. Apply the approved correction procedure while preserving prior history and the reason.
+**Exceções:** bloquear diário aberto ou ação sem autorização. Repetições mantêm um único efeito oficial. Correções preservam histórico e justificativa.
 
-**Success:** The item and job show the official values and the reviewer can trace them to the supporting diary.
+**Sucesso:** os valores oficiais aparecem no item e na obra e são rastreáveis ao diário.
 
-## UC-06 — Issue a measurement report
+## UC-06 — Emitir relatório de medição
 
-**Trigger:** The office needs to issue a report for a measurement period. **Preconditions:** Officializations for the period are available and the issuing role is approved.
+**Gatilho:** necessidade de emitir relatório de um período. **Pré-condições:** medições oficiais disponíveis e papel emissor aprovado.
 
-1. The reviewer selects the job and reporting period.
-2. The system assembles the official item measurements and related evidence references.
-3. The reviewer reconciles the totals, then issues the report.
-4. The reviewer checks the official record from a second authorized device.
+1. O revisor seleciona obra e período.
+2. O sistema reúne medições por item e referências às evidências.
+3. O revisor concilia totais e emite.
+4. Confere o registro oficial em outro dispositivo autorizado.
 
-**Exceptions:** Follow D-05 for missing approvals, a mismatch or a correction after issue. Preserve enough context to identify the report and source records reviewed.
+**Exceções:** seguir D-05 para aprovação ausente, divergência ou correção após emissão. Preservar identificação do relatório e dos registros de origem.
 
-**Success:** The issued report reconciles with the official ledger and the agreed data persists across devices.
+**Sucesso:** o relatório concilia com a medição e os dados acordados persistem entre dispositivos.
 
-## UC-07 — Restore job records
+## UC-07 — Restaurar registros da obra
 
-**Trigger:** The office runs a recovery drill or needs to recover records. **Preconditions:** IT has an approved backup, authorized access and an isolated restore destination.
+**Gatilho:** simulação de recuperação ou perda de dados. **Pré-condições:** cópia aprovada, autorização e destino isolado.
 
-1. IT records the restore point and restores the test dataset and attachments.
-2. Engineering compares the restored budget, diary, evidence and measurement against known records.
-3. IT records elapsed time, data loss relative to the restore point and any discrepancy.
+1. TI identifica o ponto de restauração e recupera dados e anexos de teste.
+2. Engenharia compara orçamento, diário, evidências e medição com o conjunto conhecido.
+3. TI anota duração, perda de dados em relação ao ponto de restauração e divergências.
 
-**Exceptions:** If the backup is incomplete or reconciliation fails, keep the restored data isolated and log the discrepancy for the backup owner.
+**Exceções:** manter restauração incompleta isolada e informar o responsável.
 
-**Success:** The recovered records reconcile within the limits approved in D-06.
+**Sucesso:** os registros recuperados conciliam nos limites de D-06.

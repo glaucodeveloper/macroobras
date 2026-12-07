@@ -1,14 +1,14 @@
-# MacroObras requirements discovery
+# Levantamento de requisitos do MacroObras
 
-Working draft for an internal civil construction and engineering office. Use the catalog to frame decisions, the workshop guide to capture current practice, and the pilot script to validate the agreed workflow.
+Minuta para um escritório de construção civil e engenharia. A administração de arquivos é requisito de base para os utilitários automatizados. Use os roteiros para levantar as regras do escritório e os testes para validar o fluxo em piloto.
 
-1. [Requirements baseline](01-requirements.md)
-2. [Workshop guide and decision log](02-workshops.md)
-3. [Pilot acceptance script](03-pilot-acceptance.md)
-4. [Individual interview forms and scripts](04-interviews.md)
-5. [Use cases](05-use-cases.md)
-6. [File administration and automated utilities](06-files-and-automation.md)
+1. [Requisitos de referência](01-requirements.md)
+2. [Oficinas e registro de decisões](02-workshops.md)
+3. [Roteiro de aceitação do piloto](03-pilot-acceptance.md)
+4. [Entrevistas individuais](04-interviews.md)
+5. [Casos de uso](05-use-cases.md)
+6. [Gestão de arquivos e utilitários automatizados](06-files-and-automation.md)
 
-The review covers source and documentation at [revision 8f23f6e](https://github.com/glaucodeveloper/macroobras/tree/8f23f6e93b7d922ed7e697791c8072d5612f0861). Source observations describe the repository. Operational priorities, responsibilities and acceptance targets are proposed for office approval. This package contains no executed pilot results.
+A leitura do projeto se baseia na [revisão 8f23f6e](https://github.com/glaucodeveloper/macroobras/tree/8f23f6e93b7d922ed7e697791c8072d5612f0861). Papéis, regras operacionais e prioridades propostas aguardam validação do escritório. O piloto ainda não foi executado.
 
-Keep completed workshop notes, production spreadsheets, field photos and personal information in the office’s restricted workspace. This GitHub repository is public.
+O repositório é público. Guarde entrevistas preenchidas, planilhas reais, fotos de campo e dados pessoais no ambiente restrito do escritório.
